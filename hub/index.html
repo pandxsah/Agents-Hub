@@ -1,0 +1,393 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agents Hub · Demo</title><style>:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#252536;background:#f8f6f4}
+*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+.brand{font-size:25px;font-weight:750;letter-spacing:-1.2px}.brand i{display:inline-block;width:19px;height:19px;background:#b694cc;border-radius:5px;transform:rotate(-19deg);margin-right:10px}.brand small{display:block;color:#b9b3c5;font-size:11px;letter-spacing:2.2px;margin:6px 0 0 30px}
+main{padding:32px clamp(24px,5vw,80px) 80px;max-width:1600px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e7e1e2;padding-bottom:20px;color:#686478;font-size:13px}.account{display:flex;align-items:center;gap:14px}
+.view{padding-top:38px}.eyebrow{color:#8b6c9d;font-weight:750;font-size:11px;letter-spacing:2px;text-transform:uppercase}.heading{display:flex;justify-content:space-between;align-items:end;gap:20px}.heading h1{font-size:clamp(31px,4vw,48px);letter-spacing:-2px;line-height:1.1;margin:12px 0}.muted{color:#777386;line-height:1.55}p{margin:0}.heading p{margin-top:8px}
+.btn{border:0;background:#745489;color:#fff;padding:12px 18px;border-radius:9px;font-weight:700;font-size:13px;box-shadow:0 5px 18px #74548922}.btn:hover{background:#5e4075}.btn.secondary{background:#eee7f1;color:#644b75;box-shadow:none}.btn:disabled{opacity:.5;cursor:default}
+.card{background:#fff;border:1px solid #eee9eb;border-radius:14px;padding:23px;box-shadow:0 6px 24px #30223107}.two{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}.card h2{font-size:17px;margin:0 0 19px;letter-spacing:-.3px}.row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid #f1edef;font-size:13px}.row:first-of-type{border-top:0}.row strong{font-weight:650}.row small{display:block;color:#9993a0;margin-top:5px}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:5px 10px;background:#f1eaf4;color:#765089;font-size:11px;font-weight:750;text-transform:capitalize}.pill.passed{background:#e6f6ee;color:#23885a}.pill.failed,.pill.error{background:#fae9e8;color:#b2504d}.pill.running{background:#e9ecff;color:#5668b8}.pill.queued{background:#f5efd9;color:#97762d}.pill.interrupted{background:#f1e8e8;color:#7d6363}
+.panel{margin-top:24px}.error{white-space:pre-wrap;color:#a24646;background:#fff2f1;border-radius:8px;padding:12px;margin-top:12px;font-size:12px;line-height:1.5}
+.login{min-height:100vh;display:grid;place-items:center;padding:25px;background:radial-gradient(circle at 75% 25%,#e8dcea,transparent 35%),#f8f6f4}.login-card{background:#fff;width:min(420px,100%);padding:38px;border-radius:17px;box-shadow:0 20px 80px #34223d15}.login-card h1{font-size:29px;letter-spacing:-1px;margin:35px 0 10px}.login-card p{color:#777386;line-height:1.5}.field{display:grid;gap:7px;margin:22px 0}.field label{font-size:12px;font-weight:700}.field input{border:1px solid #ddd6df;border-radius:8px;padding:12px}.login-card .btn{width:100%;margin-top:12px}.empty{color:#8e8897;padding:25px;text-align:center;border:1px dashed #ddd3dd;border-radius:10px}
+@media(max-width:900px){main{padding:20px}.two{grid-template-columns:1fr}}
+@media(max-width:600px){.heading{align-items:start;flex-direction:column}.account>span{display:none}.hgraph{padding:16px}.hrow{grid-template-columns:1fr}}
+
+.hgraph{position:relative;display:grid;gap:56px;padding:28px;background:#fbfafb}#hedges{position:absolute;inset:0;pointer-events:none}.hrow{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.hnode{position:relative;background:#fff;border:1px solid #eee9eb;border-radius:12px;padding:13px 14px;box-shadow:0 3px 12px #30223106;font-size:13px}.hn-top{display:flex;align-items:center;gap:10px}.hn-top>div{flex:1;min-width:0}.hn-top small{display:block;color:#9993a0;margin-top:3px;font-size:12px}.dot{width:22px;height:22px;border-radius:7px;flex:none}.live{width:8px;height:8px;border-radius:50%;background:#4fb37a;box-shadow:0 0 0 3px #4fb37a26}
+.hn-last{background:#f8f6f8;border-radius:8px;padding:9px 10px;margin:11px 0 10px;line-height:1.45;color:#3b394a}.hn-last em{display:block;font-style:normal;font-weight:700;font-size:11px;margin-bottom:3px}.bars{display:flex;gap:3px}.bars i{flex:1;height:14px;border-radius:3px;max-width:12px}.hn-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:#9993a0;font-size:12px}.who b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;color:#fff;font-size:10px;margin-right:3px}
+
+.doc{line-height:1.6;font-size:14px;max-width:900px}.doc h2{font-size:20px;margin:22px 0 8px}.doc h3{font-size:16px;margin:20px 0 6px}.doc h4{font-size:14px;margin:16px 0 4px}.doc p{margin:6px 0;color:#3b394a}.doc ul{margin:6px 0 6px 20px;padding:0}.doc li{margin:3px 0}.doc code{background:#f3eef6;border-radius:4px;padding:1px 5px;font-size:12.5px}.doc-code{background:#1f1d2d;color:#f2eef6;border-radius:10px;padding:14px;overflow:auto;font-size:12.5px}.doc-row{font-family:ui-monospace,monospace;font-size:12.5px;white-space:pre;color:#4a4858;overflow:auto}
+
+:root{font-family:Geist,ui-sans-serif,system-ui,sans-serif;background:#fbfbfa;color:#0e0f0c;--line:#e7e7e3;--green:#1f5b40;--selected:#e8f0ea}
+.layout{display:grid;grid-template-columns:208px minmax(0,1fr);min-height:100vh}
+.sidebar{padding:30px 16px;background:white;border-right:1px solid var(--line)}
+.sidebar .brand{display:block;margin:0 10px 28px}
+.brand i{background:var(--green)}.brand small{color:#5c5f57}
+.sidebar nav{display:grid;gap:4px}
+.sidebar nav a{padding:10px 12px;border-radius:8px;color:#4a4d45;font-size:14px}
+.sidebar nav a:hover{background:#f3f3f0}.sidebar nav a[aria-current=page]{background:var(--selected);color:var(--green);font-weight:650}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+main{min-width:0;padding:25px clamp(20px,4vw,64px) 64px}
+.top{flex-wrap:wrap;gap:10px;border-color:var(--line)}
+.top h1{margin:0;font-size:26px;letter-spacing:-.7px;color:#0e0f0c}
+.view{padding-top:24px}.view>.panel:first-child{margin-top:0}
+.card{border-color:var(--line);box-shadow:none;border-radius:12px;min-width:0}
+.btn{background:#0e0f0c;color:white;box-shadow:none;border-radius:8px}
+.btn:hover{background:#30332d}.btn.secondary{background:#f3f3f0;color:#174632}.btn.secondary:hover{background:var(--selected)}
+.link{color:var(--green);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.toolbar h2{margin:0 auto 0 0;font-size:22px}.toolbar.service-links{margin-bottom:16px}
+.today{color:#4a4d45;margin:10px 0 22px}.hgraph{background:#fff}
+.row{overflow-wrap:anywhere}.row small,.muted{color:#5c5f57}
+.event-ref{max-width:30%;font-size:12px;flex-shrink:0}
+.filters{align-items:end}.filters label{display:grid;gap:5px;font-size:13px}
+select{font:inherit;padding:8px;border:1px solid #d4d5cf;border-radius:8px;background:white;color:inherit}
+.pager{display:flex;gap:16px;margin-top:16px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.board h2{font-size:17px}.task{padding:16px;margin-bottom:10px;overflow-wrap:anywhere}
+.task p,.task small,.task button{margin-top:10px}.task small{display:block;color:#5c5f57}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}
+th,td{padding:12px;border-bottom:1px solid var(--line);white-space:nowrap}.card>p+p{margin-top:12px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{padding:16px;border-right:0;border-bottom:1px solid var(--line)}
+.sidebar .brand{margin:0 0 10px}.sidebar nav{display:flex;overflow-x:auto}.sidebar nav a{white-space:nowrap}.board{grid-template-columns:1fr}}
+
+.actor-claude-code{--actor:#d97757}.actor-codex{--actor:#4b8bd4}.actor-github-actions{--actor:#5c6b7a}
+.actor-figma{--actor:#a259ff}.actor-human{--actor:#745489}.actor-other{--actor:#8b6c9d}
+.dot,.bars i,.who b{background:var(--actor)}.hn-last em{color:var(--actor)}
+
+.tree-form{display:grid;gap:14px;max-width:640px;margin-top:16px}.tree-q{display:grid;grid-template-columns:1fr 160px;gap:14px;align-items:center;font-size:14px}.tree-q input{border:1px solid #d4d5cf;border-radius:8px;padding:8px;font:inherit}.tree-q small{color:#5c5f57}.tree-form .btn{justify-self:start}
+.tree-verdict{border-radius:10px;padding:14px;border:1px solid var(--line)}.tree-verdict p{margin-top:4px}.v-allow{background:#e8f0ea;color:#174632}.v-needs_approval{background:#f5efd9;color:#6e5418}.v-blocked{background:#fae9e8;color:#8f3a37}.v-result{background:#f3f3f0}.v-needs_facts{background:#fff}
+.tree-path{margin:12px 0 0 18px;padding:0;font-size:13px;color:#4a4d45;line-height:1.7}.tree-path .stop{color:#8f3a37}
+@media(max-width:600px){.tree-q{grid-template-columns:1fr}}
+
+.fc-wrap{overflow:auto}.fc{width:100%;max-width:620px;height:auto;display:block}.fc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:28px}
+.fc-q{fill:#f3f3f0;stroke:#d4d5cf}.fc-o{stroke:#d4d5cf;fill:#fff}.fc-allow{fill:#e8f0ea;stroke:#1f5b40}.fc-needs_approval{fill:#f5efd9;stroke:#97762d}.fc-blocked{fill:#fae9e8;stroke:#b2504d}.fc-result{fill:#fff}
+.fc-t{font-size:13px;fill:#0e0f0c}.fc-lab{font-size:11px;fill:#5c5f57;font-weight:600}.fc-l{stroke:#8a8c84;stroke-width:1.4}.fc-arrowhead{fill:#8a8c84}
+.fm-legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.fm-chip{display:inline-block;border-radius:99px;padding:3px 10px;font-size:11px;font-weight:650;white-space:nowrap}
+.fm-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.fm-col h3{font-size:13px;margin:0 0 8px;color:#4a4d45}.fm-node{border-radius:10px;padding:10px;margin-bottom:8px;font-size:13px;font-weight:600;border:1px solid var(--line)}.fm-node small{display:block;font-weight:500;font-size:11px;margin-top:3px;opacity:.8}
+.st-live{background:#e8f0ea;color:#174632}.st-flag{background:#f5efd9;color:#6e5418}.st-testlab{background:#e9ecff;color:#3d4c94}.st-admin{background:#f1eaf4;color:#5e4075}.st-planned{background:#fff;color:#5c5f57;border:1px dashed #a9aba3}
+.fm-h{font-size:14px;margin:20px 0 8px}.fm-links td{white-space:normal}
+</style></head><body><div id="app"></div><script type="module">
+const app = document.querySelector('#app');
+const pages = ['Overview', 'Activity', 'Tasks', 'Knowledge', 'Decisions', 'Lessons', 'Services', 'Agents', 'Automation', 'Signals', 'Setup'];
+const labels = { web: 'Web app', api: 'API', all: 'All services' };
+const serviceLinks = { web: [], api: [] };
+const indiaDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' });
+const indiaDate = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' });
+const dayKey = (value = Date.now()) => indiaDay.format(new Date(value));
+const date = value => value ? indiaDate.format(new Date(value)) : 'Unavailable';
+const html = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const unique = values => [...new Set(values)];
+const serviceName = service => labels[service] || service;
+const empty = message => '<p class="empty">'+html(message)+'</p>';
+const panel = (heading, content) => '<section class="card panel"><h2>'+html(heading)+'</h2>'+content+'</section>';
+const read = path => api('/api/dashboard/'+path);
+const link = (label, url) => '<a class="link" href="'+html(url)+'" rel="noreferrer">'+html(label)+'</a>';
+const back = (label, href) => '<p class="panel">'+link(label, href)+'</p>';
+const externalRef = ref => /^https:\/\//i.test(ref || '') ? link('View reference', ref) : html(ref || '');
+const eventRow = event => '<div class="row"><div><strong>'+html(event.summary)+'</strong><small>'+
+  [event.actor, serviceName(event.service), event.kind, date(event.created_at)].map(html).join(' · ')+'</small></div>'+
+  (event.ref ? '<span class="event-ref">'+externalRef(event.ref)+'</span>' : '')+'</div>';
+const eventList = rows => rows.length ? rows.map(eventRow).join('') : empty('No events found.');
+const select = (label, name, values, selected, format = value => value) =>
+  '<label>'+label+'<select name="'+name+'"><option value="">All</option>'+
+  unique([...values, ...(selected ? [selected] : [])]).map(value => '<option value="'+html(value)+'"'+
+    (selected === value ? ' selected' : '')+'>'+html(format(value))+'</option>').join('')+'</select></label>';
+
+let renderId = 0;
+let hubEdges = [];
+const stamp = minutes => new Date(Date.now() - minutes * 60000).toISOString();
+const events = [
+  ['github-actions','web','ci','Preview build and accessibility checks passed'],
+  ['codex','web','change','Added keyboard navigation to the project board'],
+  ['claude-code','api','decision','Use cursor pagination for the activity feed'],
+  ['human','web','note','Reviewed the onboarding flow'],
+  ['github-actions','api','deploy','Deployed the sample API to staging'],
+  ['codex','api','change','Documented the activity endpoint'],
+].map(([actor,service,kind,summary], index) => ({actor,service,kind,summary,created_at:stamp(4 + index * 5)}));
+const taskRows = [
+  {id:'1',service:'web',status:'open',title:'Add an empty state to the project board',detail:'Include a link to create the first task.'},
+  {id:'2',service:'api',status:'claimed',title:'Add pagination to the activity feed',claimed_by:'claude-code'},
+  {id:'3',service:'web',status:'done',title:'Add keyboard navigation',result:'Verified Tab and Shift+Tab through the board.'},
+];
+const doc = {slug:'start-here',title:'Project handbook',service:'web',version:2,summary:'Project setup and agent handoffs',updated_by:'codex',updated_at:stamp(40),body:'## Sample workspace\nThis team is building a small project board.\n\n## Agent handoffs\n- Claim a task before starting.\n- Record a decision when it affects another service.\n- Link the result when closing a task.'};
+const versions = [{...doc,version:1,created_at:stamp(120),body:'## Project setup\nThe project includes a web app and an activity API.'}];
+async function api(path, options = {}) {
+  const url = new URL(path, 'https://preview.invalid');
+  const key = url.pathname.replace('/api/dashboard/', '');
+  if (options.method === 'POST') {
+    const task = taskRows.find(row => key === 'tasks/'+row.id+'/done');
+    if (!task) throw new Error('Unknown demo action');
+    task.status = 'done';
+    task.result = JSON.parse(options.body).result;
+    return {};
+  }
+  const page = rows => ({rows,next:null});
+  const parts = key.split('/');
+  switch (parts[0]) {
+    case 'overview': return events;
+    case 'directory': return {today:events.length,services:['web','api'],kinds:unique(events.map(row=>row.kind)),actors:unique(events.map(row=>row.actor)).map(actor=>({actor,last_active:events.find(row=>row.actor===actor).created_at}))};
+    case 'activity': return page(events.filter(row=>['service','actor','kind'].every(filter=>!url.searchParams.get(filter)||url.searchParams.get(filter)===row[filter])));
+    case 'tasks': return page(taskRows.filter(row=>row.status===parts[1]));
+    case 'reviews': return page([]);
+    case 'knowledge':
+      if (!parts[1]) return [doc];
+      if (parts[1] !== doc.slug) throw new Error('Document unavailable');
+      return parts[2] ? versions[0] : {current:doc,versions};
+    case 'decisions': return [{service:'api',actor:'claude-code',created_at:stamp(14),decision:'Use cursor pagination so new events can arrive while readers browse the feed.',active:true}];
+    case 'lessons': return [{service:'web',actor:'codex',created_at:stamp(19),lesson:'Verify keyboard focus after rerendering task cards.',source:'review',active:true}];
+    case 'services': return ['web','api'].map(service=>({service,deploy:events.find(row=>row.service===service&&row.kind==='deploy'),ci:events.find(row=>row.service===service&&row.kind==='ci'),changes:events.filter(row=>row.service===service&&row.kind==='change'),tasks:taskRows.filter(row=>row.service===service&&row.status!=='done')}));
+    case 'automation': return [{label:'Daily workspace summary',time:'09:00',last_run:stamp(60),result:'Passed',next_run:stamp(-1380)}];
+    case 'signals': return {client_errors:0,sync_failures:0,health_checks:8,health_failures:0,beta_feedback:2};
+    default: throw new Error('Demo route unavailable');
+  }
+}
+const ago=(v)=>{const m=Math.round((Date.now()-new Date(v))/60000);return m<1?'just now':m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago';};
+const COLORS={'claude-code':'#d97757','codex':'#4b8bd4','github-actions':'#5c6b7a','figma':'#a259ff','human':'#745489'};
+const colorFor=(a)=>Object.hasOwn(COLORS,a)?COLORS[a]:'#8b6c9d';
+const actorClass=actor=>Object.hasOwn(COLORS,actor)?'actor-'+actor:'actor-other';
+function graphView(events, total){
+  const today=dayKey();
+  const group=(key)=>{const m=new Map();events.forEach(e=>{const k=e[key];if(!m.has(k))m.set(k,[]);m.get(k).push(e);});return m;};
+  const actors=group('actor'),services=group('service'),kinds=group('kind');
+  const node=(type,name,list,sub)=>{const last=list[0];const live=Date.now()-new Date(last.created_at)<3600000;
+    const bars=list.slice(0,14).reverse().map(e=>'<i class="'+actorClass(e.actor)+'"></i>').join('');
+    const who=[...new Set(list.map(e=>e.actor))].slice(0,4).map(a=>'<b class="'+actorClass(a)+'" title="'+html(a)+'">'+html(a[0].toUpperCase())+'</b>').join('');
+    return '<div class="hnode" data-node="'+type+':'+html(name)+'"><div class="hn-top">'+(type==='actor'?'<b class="dot '+actorClass(name)+'"></b>':'')+'<div><strong>'+html(name)+'</strong><small>'+sub+'</small></div>'+(type==='actor'&&live?'<span class="live"></span>':'')+'</div>'+
+      (type==='service'?'<div class="hn-last"><em class="'+actorClass(last.actor)+'">'+html(last.actor)+'</em>'+html(last.summary.slice(0,90))+'</div><div class="bars">'+bars+'</div><div class="hn-foot"><span class="who">'+who+'</span><span>'+list.length+(list.length===1?' update':' updates')+'</span></div>':'')+'</div>';};
+  const row=(type,map,sub)=>'<div class="hrow">'+[...map].map(([k,l])=>node(type,k,l,sub(l))).join('')+'</div>';
+  const graph=events.length?'<div class="hgraph card" id="hgraph"><svg id="hedges"></svg>'+
+    row('actor',actors,l=>l.length+(l.length===1?' update · ':' updates · ')+ago(l[0].created_at))+
+    row('service',services,l=>l.filter(e=>dayKey(e.created_at)===today).length+' today')+
+    row('kind',kinds,l=>l.filter(e=>dayKey(e.created_at)===today).length+' today'+(l[0].ref?' · '+html(String(l[0].ref).slice(0,14)):''))+
+    '</div>':'<div class="empty">No agent activity yet. Connect Claude Code or Codex (agent/SETUP.md) and call log_event.</div>';
+  const edges=[];actors.forEach((l,a)=>[...new Set(l.map(e=>e.service))].forEach(s=>edges.push(['actor:'+a,'service:'+s,colorFor(a)])));
+  services.forEach((l,s)=>[...new Set(l.map(e=>e.kind))].forEach(k=>edges.push(['service:'+s,'kind:'+k,'#b9b3c5'])));
+  hubEdges=edges;
+  return '<p class="today">'+html(total)+' events today in India</p>'+graph;
+}
+
+function drawEdges(){
+  const g=document.querySelector('#hgraph'),svg=document.querySelector('#hedges');if(!g||!svg)return;
+  const box=g.getBoundingClientRect();svg.setAttribute('width',box.width);svg.setAttribute('height',box.height);
+  const pos=(id)=>{const n=g.querySelector('[data-node="'+CSS.escape(id)+'"]');if(!n)return null;const r=n.getBoundingClientRect();return {x:r.left-box.left+r.width/2,top:r.top-box.top,bottom:r.bottom-box.top};};
+  svg.innerHTML=(hubEdges||[]).map(([a,b,c],i)=>{const p=pos(a),q=pos(b);if(!p||!q)return '';const mid=(p.bottom+q.top)/2+((i%3)-1)*5;
+    return '<path d="M'+p.x+' '+p.bottom+' V'+mid+' H'+q.x+' V'+q.top+'" fill="none" stroke="'+c+'" stroke-width="1.4" opacity=".75"/><circle cx="'+p.x+'" cy="'+p.bottom+'" r="3" fill="#fff" stroke="'+c+'"/><circle cx="'+q.x+'" cy="'+q.top+'" r="3" fill="#fff" stroke="'+c+'"/>';}).join('');
+}
+window.addEventListener('resize',drawEdges);
+
+function md(t){let out='',inCode=false,list=false;for(const raw of String(t).split('\n')){const l=html(raw);
+ if(raw.startsWith('```')){out+=inCode?'</pre>':(list?'</ul>':'')+'<pre class="doc-code">';if(!inCode)list=false;inCode=!inCode;continue;}
+ if(inCode){out+=l+'\n';continue;}
+ const inline=x=>x.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+ if(/^\s*[-*] /.test(raw)){if(!list){out+='<ul>';list=true;}out+='<li>'+inline(l.replace(/^\s*[-*] /,''))+'</li>';continue;}
+ if(list){out+='</ul>';list=false;}
+ if(raw.startsWith('### '))out+='<h4>'+inline(l.slice(4))+'</h4>';else if(raw.startsWith('## '))out+='<h3>'+inline(l.slice(3))+'</h3>';else if(raw.startsWith('# '))out+='<h2>'+inline(l.slice(2))+'</h2>';
+ else if(raw.startsWith('|'))out+='<div class="doc-row">'+inline(l)+'</div>';else if(raw.trim())out+='<p>'+inline(l)+'</p>';}
+ return out+(list?'</ul>':'')+(inCode?'</pre>':'');}
+function address(){
+  const [path, query = ''] = location.hash.slice(2).split('?');
+  const [name, item, version] = path.split('/');
+  return { page: pages.some(label => label.toLowerCase() === name) ? name : 'overview',
+    item, version, params: new URLSearchParams(query) };
+}
+
+function shell(route, body){
+  const title = pages.find(name => name.toLowerCase() === route.page);
+  app.innerHTML = '<div class="layout"><aside class="sidebar"><a class="brand" href="#/overview"><i></i>Agents Hub<small>DEMO</small></a>'+
+    '<nav aria-label="Agent Hub">'+pages.map(name => {
+      const path = name.toLowerCase();
+      return '<a href="#/'+path+'"'+(path === route.page ? ' aria-current="page"' : '')+'>'+name+'</a>';
+    }).join('')+'</nav></aside><main><header class="top"><h1>'+title+'</h1><div class="account"><span>'+
+    'Sample workspace</span></div></header>'+
+    '<div id="page-content" class="view">'+body+'</div></main></div>';
+}
+
+function pageLink(route, key, offset, text) {
+  const params = new URLSearchParams(route.params);
+  if (offset === 0) params.delete(key);
+  else params.set(key, offset);
+  return link(text, '#/'+route.page+(params.size ? '?'+params : ''));
+}
+
+function pager(route, key, page) {
+  const offset = Number(route.params.get(key) || 0);
+  const links = [offset > 0 ? pageLink(route, key, Math.max(0, offset - 50), 'Previous') : '',
+    page.next !== null ? pageLink(route, key, page.next, 'Next') : ''];
+  return links.some(Boolean) ? '<div class="pager">'+links.join('')+'</div>' : '';
+}
+
+async function overview(){
+  const [activity, directory] = await Promise.all([read('overview'), read('directory')]);
+  return '<div class="toolbar"><h2>Shared memory</h2><button id="refresh" class="btn secondary">Refresh</button></div>'+
+    graphView(activity, directory.today);
+}
+
+async function activity(route){
+  const [data, directory] = await Promise.all([read('activity?'+route.params), read('directory')]);
+  return '<form id="filters" class="toolbar filters">'+select('Service','service',directory.services,route.params.get('service'),serviceName)+
+    select('Agent','actor',directory.actors.map(actor => actor.actor),route.params.get('actor'))+
+    select('Kind','kind',directory.kinds,route.params.get('kind'))+'<button class="btn">Apply</button></form>'+
+    panel('Event log', eventList(data.rows)+pager(route, 'offset', data));
+}
+
+function taskRow(task){
+  return '<article class="card task"><strong>'+html(task.title)+'</strong><small>'+
+    html(serviceName(task.service))+(task.claimed_by ? ' · '+html(task.claimed_by) : '')+'</small>'+
+    (task.detail ? '<p>'+html(task.detail)+'</p>' : '')+(task.result ? '<p>'+html(task.result)+'</p>' : '')+
+    (task.status !== 'done' ? '<button class="btn secondary" data-complete="'+html(task.id)+'">Mark done</button>' : '')+'</article>';
+}
+
+async function tasks(route){
+  const columns = ['open','claimed','done'];
+  const [groups, reviews] = await Promise.all([
+    Promise.all(columns.map(status => read('tasks/'+status+'?offset='+encodeURIComponent(route.params.get(status) || '0')))),
+    read('reviews'),
+  ]);
+  return panel('Task-worker PRs awaiting review', reviews.rows.length ? reviews.rows.map(row =>
+    '<div class="row"><div><strong>'+html(row.title)+'</strong><small>'+html(row.state)+'</small></div>'+
+    link('Open PR', row.url)+'</div>').join('') : empty('No task-worker PRs reported.'))+
+    '<div class="board panel">'+columns.map((status,index) => {
+      const group=groups[index];
+      return '<section><h2>'+html(status[0].toUpperCase()+status.slice(1))+'</h2>'+
+        (group.rows.length ? group.rows.map(taskRow).join('') : empty('No tasks.'))+pager(route,status,group)+'</section>';
+    }).join('')+'</div>';
+}
+
+async function knowledge(route){
+  if(!route.item){
+    const docs = await read('knowledge');
+    return panel('Documents', docs.length ? docs.map(doc =>
+      '<div class="row"><div><strong>'+html(doc.title)+'</strong><small>'+html(serviceName(doc.service))+
+      ' · v'+html(doc.version)+' · '+html(doc.summary)+'</small></div>'+
+      link('Open', '#/knowledge/'+encodeURIComponent(doc.slug))+'</div>').join('') : empty('No documents.'));
+  }
+  const path = 'knowledge/'+encodeURIComponent(route.item);
+  const {current, versions} = await read(path);
+  const shown = route.version ? await read(path+'/'+encodeURIComponent(route.version)) : current;
+  return back('All documents', '#/knowledge')+'<article class="card panel doc"><h2>'+html(shown.title)+'</h2><p class="muted">'+
+    'Version '+html(shown.version)+' · '+html(shown.updated_by)+' · '+html(date(shown.updated_at))+'</p>'+md(shown.body)+'</article>'+
+    panel('Version history', '<div class="row"><strong>Version '+html(current.version)+' · Current</strong>'+
+      link('Open', '#/'+path)+'</div>'+versions.map(version => '<div class="row"><div><strong>Version '+html(version.version)+
+      '</strong><small>'+html(version.updated_by)+' · '+html(date(version.created_at))+' · '+html(version.summary)+'</small></div>'+
+      link('Open', '#/'+path+'/'+version.version)+'</div>').join(''));
+}
+
+async function decisions(){
+  const rows = await read('decisions');
+  return rows.length ? unique(rows.map(row => row.service)).map(service => panel(serviceName(service),
+    rows.filter(row => row.service === service).map(row =>
+      '<div class="row"><div><strong>'+html(row.decision)+'</strong><small>'+html(row.actor)+' · '+html(date(row.created_at))+
+      '</small></div>'+(row.active ? '<span class="muted">Active</span>' : '<span class="muted">Retired</span>')+'</div>').join(''))).join('') : empty('No decisions.');
+}
+
+async function lessons(){
+  const rows = await read('lessons');
+  const sources = { review: 'Review', tree: 'Gate', failure: 'Failure', task: 'Task', manual: 'Note' };
+  return rows.length ? unique(rows.map(row => row.service)).map(service => panel(serviceName(service),
+    rows.filter(row => row.service === service).map(row =>
+      '<div class="row"><div><strong>'+html(row.lesson)+'</strong><small>'+
+      [sources[row.source] || row.source, row.actor, date(row.created_at)].map(html).join(' · ')+(row.ref ? ' · '+html(row.ref) : '')+
+      '</small></div>'+(row.active ? '<span class="muted">Active</span>' : '<span class="muted">Retired</span>')+'</div>').join(''))).join('') :
+    empty('No lessons yet. Agents add one after a review, a blocked gate or a failure.');
+}
+
+async function services(){
+  const rows = await read('services');
+  return Object.entries(serviceLinks).map(([key, links]) => {
+    const matching = rows.filter(row => row.service === key || (key === 'figma' && row.service === 'figjam'));
+    const latest = kind => matching.map(row => row[kind]).filter(Boolean)
+      .sort((a,b) => b.created_at.localeCompare(a.created_at))[0];
+    const changes = matching.flatMap(row => row.changes).sort((a,b) => b.created_at.localeCompare(a.created_at)).slice(0,5);
+    const tasks = matching.flatMap(row => row.tasks);
+    return panel(serviceName(key), '<div class="toolbar service-links">'+links.map(([label,url]) => link(label,url)).join('')+'</div>'+
+      ['deploy','ci'].map(kind => '<h3>'+ (kind === 'ci' ? 'Latest CI' : 'Latest deploy')+'</h3>'+
+        (latest(kind) ? eventRow(latest(kind)) : empty('No run reported.'))).join('')+
+      '<h3>Recent changes</h3>'+eventList(changes)+'<h3>Open tasks</h3>'+
+      (tasks.length ? '<ul>'+tasks.map(task => '<li>'+html(task.title)+'</li>').join('')+'</ul>' : empty('No open tasks.')));
+  }).join('');
+}
+
+async function agents(route){
+  const data = await read('directory');
+  if(route.item){
+    const result = await read('activity?actor='+encodeURIComponent(route.item));
+    return back('All agents', '#/agents')+panel(route.item, eventList(result.rows)+
+      back('View full activity', '#/activity?actor='+encodeURIComponent(route.item)));
+  }
+  return panel('Connected actors', data.actors.length ? data.actors.map(actor =>
+    '<div class="row"><div><strong>'+html(actor.actor)+'</strong><small>Last active '+html(date(actor.last_active))+
+    ' IST</small></div>'+link('Recent work', '#/agents/'+encodeURIComponent(actor.actor))+'</div>').join('') : empty('No activity recorded.'));
+}
+
+async function automation(){
+  const jobs = await read('automation');
+  return panel('Scheduled jobs', '<div class="table-wrap"><table><thead><tr><th>Job</th><th>Schedule (IST)</th>'+
+    '<th>Last run (IST)</th><th>Result</th><th>Next run (IST)</th></tr></thead><tbody>'+
+    jobs.map(job => '<tr><th scope="row">'+html(job.label)+'</th><td>'+html(job.schedule && !['30 20 * * *','45 20 * * *'].includes(job.schedule) ?
+      job.schedule+' (UTC cron)' : job.time+' daily')+'</td><td>'+html(date(job.last_run))+'</td><td>'+
+      html(job.active === false ? 'Disabled' : job.result || 'Unavailable')+'</td><td>'+html(date(job.next_run))+'</td></tr>').join('')+
+    '</tbody></table></div>');
+}
+
+async function signals(){
+  const counts = await read('signals');
+  const summaries = [
+    ['Client errors', counts.client_errors, 'Errors reported by Studio clients'],
+    ['Failed syncs', counts.sync_failures, 'Syncs that failed or need reconnection'],
+    ['Health checks', counts.health_checks, (counts.health_failures ?? 'Unavailable')+' failed'],
+    ['Beta feedback', counts.beta_feedback, 'New submissions'],
+  ];
+  return panel('Last 24 hours', summaries.map(([label,count,summary]) =>
+    '<div class="row"><div><strong>'+html(label)+'</strong><small>'+html(summary)+'</small></div><strong>'+
+    html(count ?? 'Unavailable')+'</strong></div>').join(''));
+}
+
+function setup(){
+  return panel('How the hub works', '<p>Agents use MCP to read project context, claim tasks and log results. CI can publish deployments and checks to the same activity feed.</p><p>This preview uses sample data. Try marking a task done. Changes reset when you reload.</p>');
+}
+const views = { overview,activity,tasks,knowledge,decisions,lessons,services,agents,automation,signals,setup };
+
+function wire(route, content){
+  const refresh = content.querySelector('#refresh');
+  if(refresh) refresh.onclick=render;
+  const filters=content.querySelector('#filters');
+  if(filters) filters.onsubmit=event=>{
+    event.preventDefault();
+    const params=new URLSearchParams();
+    for(const [key,value] of new FormData(filters)) if(value) params.set(key,value);
+    location.hash='/activity'+(params.size ? '?'+params : '');
+  };
+  content.querySelectorAll('[data-complete],[data-retire]').forEach(button=>{
+    button.onclick=async()=>{
+      const task=button.dataset.complete;
+      const result=task ? prompt('What was the result of this task?')?.trim() : null;
+      if(task ? !result : !confirm('Retire this decision? Agents will stop seeing it as active.')) return;
+      button.disabled=true;
+      try{
+        await api('/api/dashboard/'+(task ? 'tasks/'+task+'/done' : 'decisions/'+button.dataset.retire+'/retire'),
+          {method:'POST',body:JSON.stringify({result})});
+        if(address().page===route.page) await render();
+      }catch(error){button.disabled=false;alert(error.message);}
+    };
+  });
+  requestAnimationFrame(drawEdges);
+}
+
+async function render(){
+  const current=++renderId;
+  const route=address();
+  shell(route,empty('Loading…'));
+  const target=document.querySelector('#page-content');
+  try{
+    const body=await views[route.page](route);
+    if(current!==renderId) return;
+    target.innerHTML=body;
+    wire(route,target);
+  }catch(error){
+    if(current!==renderId) return;
+    target.innerHTML='<p class="error">'+html(error.message)+'</p><button class="btn secondary" id="refresh">Retry</button>';
+    wire(route,target);
+  }
+}
+window.addEventListener('hashchange',render);
+render();
+</script></body></html>
